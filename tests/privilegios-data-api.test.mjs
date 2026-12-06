@@ -13,6 +13,10 @@ const sqlNormalizacion = fs.readFileSync(
 const migraciones = fs.readdirSync(directorioMigraciones)
   .filter((archivo) => archivo.endsWith(".sql"))
   .sort();
+const sqlMigraciones = migraciones.map((archivo) => ({
+  archivo,
+  sql: fs.readFileSync(path.join(directorioMigraciones, archivo), "utf8")
+}));
 
 const contratos = Object.freeze({
   estado_por_turno_mes: { authenticated: ["select", "insert", "update", "delete"], serviceRole: [] },
@@ -24,7 +28,9 @@ const contratos = Object.freeze({
   configuracion_dotacion_supervision_mes: { authenticated: ["select"], serviceRole: [] },
   historial_configuracion_dotacion_supervision_mes: { authenticated: ["select"], serviceRole: [] },
   vigencias_turno_personal_mes: { authenticated: ["select"], serviceRole: [] },
-  historial_vigencias_turno_personal_mes: { authenticated: ["select"], serviceRole: [] }
+  historial_vigencias_turno_personal_mes: { authenticated: ["select"], serviceRole: [] },
+  eventos_no_disponibles: { authenticated: [], serviceRole: [] },
+  eventos_no_disponibles_revisiones: { authenticated: [], serviceRole: [] }
 });
 
 const escapar = (texto) => texto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -33,7 +39,9 @@ const bloquePrivilegios = (tabla) => {
     `revoke\\s+all\\s+privileges\\s+on\\s+table\\s+public\\.${escapar(tabla)}[\\s\\S]*?(?=revoke\\s+all\\s+privileges\\s+on\\s+table|commit\\s*;)`,
     "i"
   );
-  return sqlNormalizacion.match(patron)?.[0] || "";
+  return [...sqlMigraciones].reverse()
+    .map(({ sql }) => sql.match(patron)?.[0] || "")
+    .find(Boolean) || "";
 };
 const privilegiosConcedidos = (bloque, rol) => {
   const encontrados = [...bloque.matchAll(

@@ -1,0 +1,44 @@
+{
+  "etapa": "41E2C2",
+  "validadoEn": "2026-12-24T15:28:46.8681243-03:00",
+  "baseGit": "769f1e3f6fba0f4c32001926505d3d0a041fea57",
+  "postgresql": "17.11",
+  "entorno": "cluster temporal aislado en 127.0.0.1:55432",
+  "resultado": "APROBADO",
+  "hashesAntesYDespuesCoinciden": true,
+  "archivos": {
+    "supabase/migrations/20261206120000_integrar_no_disponibles_transaccional.sql": "06A09D8CD7334458C584C67193898587D68DD12843370FACD5D4BB1B92DCAFEF",
+    "tests/sql/eventos-no-disponibles-integracion-activacion-escritor.sql": "B5A7E1D3820BC48FA148FBEFD25F637A0E23C021364332892E708DF966ACCD9F",
+    "tests/sql/eventos-no-disponibles-integracion-activacion.sql": "BF26EC8F49007DB59DE888A167A9DD2120D5DAFFE69E586DD872F28FF07A5880",
+    "tests/sql/eventos-no-disponibles-integracion-bootstrap-dependencias.sql": "F87A106290AB85F2DBAFD4B0E7329BCC79051E178FA8E36C949D8073BF0CCACF",
+    "tests/sql/eventos-no-disponibles-integracion-bypass-lotes.sql": "199A2F70642BFD37B748F1E445EF31F9A8D2F9275AA873397468BF9E139D7A53",
+    "tests/sql/eventos-no-disponibles-integracion-coberturas.sql": "58147918A428AFE5D9F202DE994C9ABF12592B37214FEC99DDF04D6373171C0F",
+    "tests/sql/eventos-no-disponibles-integracion-concurrencia-lote.sql": "73FD0001F50891AE6DF6BC1886FFEC4C3F68EE2F2291D7D556729B5350ECE143",
+    "tests/sql/eventos-no-disponibles-integracion-concurrencia-mutacion.sql": "76666AA611DB54B4E2BF82D7707A0FCC26ED3E57BAE544ABB9BF33632E288251",
+    "tests/sql/eventos-no-disponibles-integracion-concurrencia-setup.sql": "DE75C5F640058522BC9D63249EA4067B2DE7B41EBF3B58861C8A72A0DCA0FD92",
+    "tests/sql/eventos-no-disponibles-integracion-concurrencia-verificacion.sql": "AE456DA3346668F47858A40D84CF67C3D8821CA6B6DC39F6C91DC86AC8E44395",
+    "tests/sql/eventos-no-disponibles-integracion-concurrencia.sql": "711D78F87986DB98BCBBCD3BE69A2A50938CE43D9793711F348040FC5721B1C8",
+    "tests/sql/eventos-no-disponibles-integracion-funcional.sql": "252C10A695AB312AC58E8DDE9D779C29A4D36ACB6432A4A2FBA4FDBB1FD60BAD",
+    "tests/sql/eventos-no-disponibles-integracion-pausa.sql": "BE94FBCFF1E7BBFE221AE937B862A67378683A4D6553288B7F70CE05D1215367",
+    "tests/sql/eventos-no-disponibles-integracion-pausa-verificacion.sql": "B389840764DD678F2C8AE7C989997E0E77606092B8B5737ACDF1892A5A20E4E8",
+    "tests/sql/eventos-no-disponibles-integracion-seguridad.sql": "A14DCD61191DBCB40F05C0E467FF299144BCBBAB30D62B03922E45F3B6FF70D2",
+    "tests/sql/eventos-no-disponibles-integracion-validaciones-cierre.sql": "075763F73441406EE75D48CF8271D84CBC2C85966B0F8C353027E0C196DF1B58",
+    "tests/sql/ejecutar-laboratorio-41e2c2.ps1": "01D602482BB327DF7CC636688F62FAE6D42FA89F5FCB6F77ED8543C62EF69688"
+  },
+  "validaciones": {
+    "lotesConcurrentesOrdenInverso": "APROBADO",
+    "lotesParcialmenteCoincidentes": "APROBADO",
+    "pausaConcurrente": "APROBADO",
+    "reaperturaYCorreccion": "APROBADO",
+    "adopcionLegacyYAnulacion": "APROBADO",
+    "rollbackLoteParcial": "APROBADO",
+    "idempotenciaRPCConjunta": "APROBADO",
+    "pruebas41E2B": "APROBADO",
+    "seguridadRLSYPrivilegios": "APROBADO"
+  },
+  "limpieza": {
+    "clusterDetenido": true,
+    "puertoLiberado": true,
+    "directorioTemporalEliminado": true
+  }
+}

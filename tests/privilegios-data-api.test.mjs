@@ -30,7 +30,8 @@ const contratos = Object.freeze({
   vigencias_turno_personal_mes: { authenticated: ["select"], serviceRole: [] },
   historial_vigencias_turno_personal_mes: { authenticated: ["select"], serviceRole: [] },
   eventos_no_disponibles: { authenticated: [], serviceRole: [] },
-  eventos_no_disponibles_revisiones: { authenticated: [], serviceRole: [] }
+  eventos_no_disponibles_revisiones: { authenticated: [], serviceRole: [] },
+  comandos_no_disponibles_conjuntos: { authenticated: [], serviceRole: [] }
 });
 
 const escapar = (texto) => texto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -94,7 +95,8 @@ probar("tablas RPC-only no conceden escritura directa authenticated", () => {
     "historial_configuracion_dotacion_supervision_mes",
     "vigencias_turno_personal_mes",
     "historial_vigencias_turno_personal_mes",
-    "historial_estado_turno_mes"
+    "historial_estado_turno_mes",
+    "comandos_no_disponibles_conjuntos"
   ]) {
     assert.doesNotMatch(
       bloquePrivilegios(tabla),

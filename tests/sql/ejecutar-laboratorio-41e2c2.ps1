@@ -1,14 +1,15 @@
 param(
   [string]$PostgresBin = "C:\Program Files\PostgreSQL\17\bin",
   [int]$Port = 55432,
-  [switch]$KeepOnFailure
+  [switch]$KeepOnFailure,
+  [switch]$SoloModoIntegracion
 )
 
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version 2.0
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
-$expectedGit = "769f1e3f6fba0f4c32001926505d3d0a041fea57"
+$expectedGit = "5a9e5d452729f96d637e89270aab316f78a9dfe1"
 $database = "urgencias_41e2c2"
 $dbUser = "urgencias_41e2c2_owner"
 $hostName = "127.0.0.1"
@@ -282,6 +283,7 @@ try {
   }
   $hashFiles=@(
     'supabase\migrations\20261206120000_integrar_no_disponibles_transaccional.sql',
+    'supabase\migrations\20261225120000_consultar_modo_integracion_no_disponibles.sql',
     'tests\sql\eventos-no-disponibles-integracion-activacion-escritor.sql',
     'tests\sql\eventos-no-disponibles-integracion-activacion.sql',
     'tests\sql\eventos-no-disponibles-integracion-bootstrap-dependencias.sql',
@@ -297,6 +299,7 @@ try {
     'tests\sql\eventos-no-disponibles-integracion-pausa-verificacion.sql',
     'tests\sql\eventos-no-disponibles-integracion-seguridad.sql',
     'tests\sql\eventos-no-disponibles-integracion-validaciones-cierre.sql',
+    'tests\sql\modo-integracion-no-disponibles-seguridad.sql',
     'tests\sql\ejecutar-laboratorio-41e2c2.ps1')
   foreach($relative in $hashFiles){
     $hash=(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $repoRoot $relative)).Hash
@@ -354,8 +357,17 @@ try {
     "supabase\migrations\20260724_crear_historial_estado_turno_mes.sql",
     "supabase\migrations\20260725_agregar_consulta_y_restauracion_historial.sql",
     "supabase\migrations\20261204120000_crear_eventos_historicos_no_disponibles.sql",
-    "supabase\migrations\20261206120000_integrar_no_disponibles_transaccional.sql"
+    "supabase\migrations\20261206120000_integrar_no_disponibles_transaccional.sql",
+    "supabase\migrations\20261225120000_consultar_modo_integracion_no_disponibles.sql"
   )) { Invoke-PsqlFile (Join-Path $repoRoot $relative) }
+
+  Invoke-PsqlFile (Join-Path $repoRoot "tests\sql\modo-integracion-no-disponibles-seguridad.sql")
+
+  if ($SoloModoIntegracion) {
+    Write-Host "LABORATORIO_41E2C3B1_MODO_OK"
+    $completed = $true
+    return
+  }
 
   Invoke-PsqlFile (Join-Path $repoRoot "tests\sql\eventos-no-disponibles-funcional.sql")
   Invoke-PsqlFile (Join-Path $repoRoot "tests\sql\eventos-no-disponibles-seguridad.sql")

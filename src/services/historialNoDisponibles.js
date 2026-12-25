@@ -11,6 +11,7 @@ const MENSAJES_CONFLICTO = new Set([
 ]);
 
 const textoError = (error) => String(error?.message ?? error?.details ?? "").trim();
+const MODOS_VALIDOS = new Set(["inactiva", "activa", "pausada"]);
 
 export const clasificarErrorHistorialNoDisponibles = (error) => {
   const mensaje = textoError(error);
@@ -40,7 +41,51 @@ export const interpretarResultadoHistorialNoDisponibles = (data) => {
   };
 };
 
+export const interpretarModoIntegracionNoDisponibles = (data) => {
+  const contenido = Array.isArray(data) ? data[0] : data;
+  if (typeof contenido !== "string" || !MODOS_VALIDOS.has(contenido)) {
+    return {
+      estado: "desconocido",
+      modo: null,
+      causa: "respuesta_invalida"
+    };
+  }
+  return { estado: "confirmado", modo: contenido, causa: null };
+};
+
+export const interpretarErrorConsultaModoNoDisponibles = (error) => {
+  const clasificacion = clasificarErrorHistorialNoDisponibles(error);
+  if (clasificacion.tipo === "infraestructura_no_instalada") {
+    return {
+      estado: "infraestructura_no_instalada",
+      modo: null,
+      causa: clasificacion.codigo
+    };
+  }
+  if (clasificacion.tipo === "no_autorizado") {
+    return {
+      estado: "no_autorizado",
+      modo: null,
+      causa: clasificacion.codigo
+    };
+  }
+  return {
+    estado: "desconocido",
+    modo: null,
+    causa: "error_tecnico",
+    codigo: clasificacion.codigo
+  };
+};
+
 export const crearServicioHistorialNoDisponibles = (clienteSupabase) => ({
+  consultarModo: async () => {
+    const { data, error } = await clienteSupabase.rpc(
+      "consultar_modo_integracion_no_disponibles"
+    );
+    return error
+      ? interpretarErrorConsultaModoNoDisponibles(error)
+      : interpretarModoIntegracionNoDisponibles(data);
+  },
   aplicarComando: async (comando) => {
     const { data, error } = await clienteSupabase.rpc(
       "aplicar_no_disponibles_con_historial",
